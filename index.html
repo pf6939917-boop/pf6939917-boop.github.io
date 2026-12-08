@@ -44,11 +44,12 @@ a.btn:hover{border-color:var(--red);transform:translateY(-2px)}
 .card.soon{border-style:dashed}
 .soon .btn{color:var(--mute)}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
-.cursor{display:inline-block;width:.08em;height:.8em;margin-left:.1em;background:var(--red);animation:pisca .8s steps(1) infinite}
-@keyframes pisca{50%{opacity:0}}
+#nome{display:block;width:100%;max-width:540px;fill:none;stroke-width:15;stroke-linejoin:round;stroke-linecap:round}
+.tinta{stroke:var(--text)}
+.sombra{stroke:var(--red)}
+#caneta{fill:#fff;filter:drop-shadow(0 0 8px var(--red))}
 .lado{display:flex;align-items:center;gap:18px}
 #lang{font:800 .85rem Manrope,sans-serif;color:var(--text);cursor:pointer;padding:8px 14px}
-@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 @media(max-width:860px){.hero,.projects{grid-template-columns:1fr}.hero{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -66,7 +67,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
  <main>
   <section class="hero">
    <div>
-    <h1 aria-label="HACKER"><span id="nome" aria-hidden="true">HACKER</span><span class="cursor" aria-hidden="true"></span></h1>
+    <h1 aria-label="HACKER"><svg id="nome" viewBox="-12 -12 540 130" aria-hidden="true">
+     <g class="sombra" transform="translate(6 6)"><path d="M0 0V100"/><path d="M60 0V100"/><path d="M0 50H60"/><path d="M90 100L120 0L150 100"/><path d="M102 65H138"/><path d="M240 15L225 0H195L180 15V85L195 100H225L240 85"/><path d="M270 0V100"/><path d="M330 0L270 58"/><path d="M292 40L330 100"/><path d="M420 0H360V100H420"/><path d="M360 50H408"/><path d="M450 100V0H495L510 15V40L495 55H450"/><path d="M480 55L510 100"/></g><g class="tinta"><path d="M0 0V100"/><path d="M60 0V100"/><path d="M0 50H60"/><path d="M90 100L120 0L150 100"/><path d="M102 65H138"/><path d="M240 15L225 0H195L180 15V85L195 100H225L240 85"/><path d="M270 0V100"/><path d="M330 0L270 58"/><path d="M292 40L330 100"/><path d="M420 0H360V100H420"/><path d="M360 50H408"/><path d="M450 100V0H495L510 15V40L495 55H450"/><path d="M480 55L510 100"/></g>
+     <circle id="caneta" r="9"/>
+    </svg></h1>
     <h2 data-en="FiveM &amp; Map Development">Desenvolvimento FiveM &amp; Mapas</h2>
     <p data-en="I create optimised scripts and custom maps for FiveM servers. Founder and developer of LOJA MK and NEXA RP.">Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na LOJA MK e no NEXA RP.</p>
     <ul class="skills"><li>Lua</li><li>JavaScript</li><li>FiveM Scripts</li><li>Mapping 3D</li></ul>
@@ -140,20 +144,38 @@ function mostrarConsola(texto) {
   })();
 }
 
-// nome em grande: escreve, espera, apaga e repete
-if (!parado) {
-  const nome = document.getElementById('nome');
-  const palavra = 'HACKER';
-  let n = 0, passo = 1;
-  (function animar() {
-    n += passo;
-    nome.textContent = palavra.slice(0, n) || '\u200b';
-    let espera = passo > 0 ? 180 : 90;
-    if (n === palavra.length) { passo = -1; espera = 2200; }
-    else if (n === 0) { passo = 1; espera = 500; }
-    setTimeout(animar, espera);
-  })();
+// nome em grande: desenhado traço a traço, como com uma caneta
+const tinta = [...document.querySelectorAll('.tinta path')];
+const sombra = [...document.querySelectorAll('.sombra path')];
+const caneta = document.getElementById('caneta');
+const medidas = tinta.map(t => t.getTotalLength());
+function pintar(k, f) { // k = traço, f = parte já escrita (0 a 1)
+  [tinta[k], sombra[k]].forEach(t => {
+    t.style.strokeDasharray = medidas[k] + ' ' + medidas[k];
+    t.style.strokeDashoffset = medidas[k] * (1 - f);
+    t.style.visibility = f ? 'visible' : 'hidden';
+  });
 }
+function escreverNome() {
+  tinta.forEach((_, k) => pintar(k, 0));
+  caneta.style.display = '';
+  let k = 0, inicio;
+  requestAnimationFrame(function frame(agora) {
+    inicio ??= agora;
+    const f = Math.min((agora - inicio) / (medidas[k] * 2.2 + 60), 1);
+    pintar(k, f);
+    const ponto = tinta[k].getPointAtLength(medidas[k] * f);
+    caneta.setAttribute('cx', ponto.x);
+    caneta.setAttribute('cy', ponto.y);
+    if (f === 1) { k++; inicio = undefined; }
+    if (k < tinta.length) requestAnimationFrame(frame);
+    else {
+      caneta.style.display = 'none';
+      if (!parado) setTimeout(escreverNome, 3000);
+    }
+  });
+}
+escreverNome();
 
 // tradutor PT / EN
 const textos = document.querySelectorAll('[data-en]');
