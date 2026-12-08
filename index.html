@@ -17,37 +17,66 @@
 
         body {
             min-height: 100vh;
-            background:
-                radial-gradient(circle at 50% 0%, rgba(109, 93, 252, 0.16), transparent 52%),
-                radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.12), transparent 48%),
-                #080a0f;
+            background-color: #07090e;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(124, 58, 237, 0.16), transparent 42%),
+                radial-gradient(circle at 82% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
             color: #e6edf3;
             font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 40px 24px;
         }
 
-        .card {
+        .wrapper {
             width: 100%;
-            max-width: 500px;
-            background: linear-gradient(180deg, rgba(20, 25, 36, 0.96) 0%, rgba(13, 17, 25, 0.98) 100%);
+            max-width: 1060px;
+        }
+
+        /* Grelha principal para PC */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(19, 24, 35, 0.94) 0%, rgba(12, 16, 24, 0.97) 100%);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 24px;
-            padding: 38px 30px 28px;
-            text-align: center;
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.65),
+                0 25px 60px rgba(0, 0, 0, 0.65),
                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
+        /* COLUNA ESQUERDA - PERFIL */
+        .profile-panel {
+            padding: 36px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
         .avatar-box {
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 18px;
+            width: 88px;
+            height: 88px;
+            flex-shrink: 0;
             padding: 3px;
-            border-radius: 50%;
+            border-radius: 22px;
             background: linear-gradient(135deg, #7c3aed, #3b82f6);
             box-shadow: 0 0 28px rgba(109, 93, 252, 0.35);
         }
@@ -55,195 +84,369 @@
         .avatar {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            border-radius: 19px;
             object-fit: cover;
             display: block;
             border: 3px solid #121722;
         }
 
-        h1 {
-            font-size: 1.8rem;
+        .identity h1 {
+            font-size: 1.75rem;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             color: #ffffff;
+            line-height: 1.15;
             margin-bottom: 6px;
         }
 
-        .subtitle {
-            font-size: 0.92rem;
+        .location {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #9aa6b8;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .role-title {
+            font-size: 0.98rem;
             font-weight: 700;
-            color: #9b8cff;
-            margin-bottom: 16px;
+            color: #a594ff;
+            margin-bottom: 12px;
         }
 
         .bio {
             font-size: 0.93rem;
-            line-height: 1.62;
+            line-height: 1.65;
             color: #9aa6b8;
-            max-width: 410px;
-            margin: 0 auto 22px;
+            margin-bottom: 24px;
         }
 
         .bio strong {
-            color: #f0f6fc;
+            color: #ffffff;
             font-weight: 700;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 12px;
         }
 
         .skills {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
             gap: 8px;
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
 
         .skill {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #cbd5e1;
-            font-size: 0.78rem;
+            color: #dbe4f0;
+            font-size: 0.8rem;
             font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 999px;
-            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+            padding: 7px 13px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
         }
 
         .skill:hover {
-            border-color: rgba(124, 58, 237, 0.55);
+            border-color: rgba(124, 58, 237, 0.6);
+            background: rgba(124, 58, 237, 0.14);
             color: #ffffff;
-            background: rgba(124, 58, 237, 0.12);
         }
 
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .btn {
-            position: relative;
+        .btn-github {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 10px;
             width: 100%;
-            min-height: 52px;
-            padding: 13px 18px;
-            border-radius: 13px;
+            padding: 14px 18px;
+            border-radius: 14px;
             text-decoration: none;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             font-weight: 700;
-            color: #ffffff;
-            background: linear-gradient(90deg, #6d40c9 0%, #3b82f6 100%);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            color: #e6edf3;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
         }
 
-        .btn:hover {
+        .btn-github:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.22);
             transform: translateY(-2px);
-            filter: brightness(1.07);
-            box-shadow: 0 12px 26px rgba(59, 130, 246, 0.32);
         }
 
-        .btn-content {
-            display: inline-flex;
+        /* COLUNA DIREITA - PROJETOS & LINKS */
+        .projects-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .project-card {
+            padding: 26px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(124, 58, 237, 0.45);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .project-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(109, 64, 201, 0.35), rgba(59, 130, 246, 0.35));
+            border: 1px solid rgba(139, 92, 246, 0.35);
+        }
+
+        .project-title-row {
+            display: flex;
             align-items: center;
             gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .project-title-row h2 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #ffffff;
         }
 
         .badge-soon {
-            position: absolute;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(10, 14, 23, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-            font-size: 0.66rem;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fbbf24;
+            font-size: 0.68rem;
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            padding: 4px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
         }
 
-        .btn-dark {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            color: #dce4ee;
-            font-weight: 600;
-            box-shadow: none;
+        .badge-live {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
         }
 
-        .btn-dark:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.18);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        .project-desc {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #94a3b8;
+            max-width: 360px;
+        }
+
+        .btn-action {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-width: 185px;
+            padding: 13px 20px;
+            border-radius: 13px;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(90deg, #6d40c9 0%, #3b82f6 100%);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.24);
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 12px 26px rgba(59, 130, 246, 0.38);
+            transform: scale(1.02);
+        }
+
+        .btn-disabled {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        .btn-disabled:hover {
+            filter: none;
+            box-shadow: none;
+            transform: none;
         }
 
         footer {
             margin-top: 26px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            font-size: 0.76rem;
-            color: #6e7a8a;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* Adaptação automática para ecrãs menores / telemóvel */
+        @media (max-width: 880px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-    <main class="card">
-        <div class="avatar-box">
-            <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
-        </div>
+    <div class="wrapper">
+        <main class="bento-grid">
+            <!-- COLUNA ESQUERDA: PERFIL -->
+            <section class="panel profile-panel">
+                <div>
+                    <div class="profile-top">
+                        <div class="avatar-box">
+                            <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
+                        </div>
+                        <div class="identity">
+                            <h1>☠️ HACKER</h1>
+                            <span class="location">🇵🇹 Portugal</span>
+                        </div>
+                    </div>
 
-        <h1>☠️ HACKER</h1>
-        <div class="subtitle">Desenvolvimento FiveM &amp; Mapas | Portugal 🇵🇹</div>
+                    <div class="role-title">Desenvolvimento FiveM &amp; Mapas</div>
 
-        <p class="bio">
-            Criador de scripts e mapas personalizados para servidores FiveM.
-            Fundador e desenvolvedor na <strong>LOJA MK</strong> e <strong>NEXA RP</strong>.
-        </p>
+                    <p class="bio">
+                        Criador de scripts otimizados e mapas personalizados para servidores FiveM.
+                        Fundador e desenvolvedor na <strong>LOJA MK</strong> e <strong>NEXA RP</strong>.
+                    </p>
 
-        <div class="skills">
-            <span class="skill">Lua</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">FiveM Scripts</span>
-            <span class="skill">Mapping 3D</span>
-        </div>
+                    <div class="section-label">Especialidades</div>
+                    <div class="skills">
+                        <span class="skill">Lua</span>
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">FiveM Scripts</span>
+                        <span class="skill">Mapping 3D</span>
+                    </div>
+                </div>
 
-        <div class="links">
-            <a href="#" class="btn">
-                <span class="btn-content">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span>Visitar LOJA MK</span>
-                </span>
-                <span class="badge-soon">Em breve</span>
-            </a>
-
-            <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn">
-                <span class="btn-content">
-                    <i class="fa-brands fa-discord"></i>
-                    <span>Discord MK</span>
-                </span>
-            </a>
-
-            <a href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener noreferrer" class="btn">
-                <span class="btn-content">
-                    <i class="fa-solid fa-gamepad"></i>
-                    <span>Entrar no NEXA RP</span>
-                </span>
-            </a>
-
-            <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
-                <span class="btn-content">
+                <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn-github">
                     <i class="fa-brands fa-github"></i>
-                    <span>Meu GitHub</span>
-                </span>
-            </a>
-        </div>
+                    <span>Ver Perfil no GitHub</span>
+                </a>
+            </section>
+
+            <!-- COLUNA DIREITA: PROJETOS -->
+            <section class="projects-column">
+                <!-- LOJA MK -->
+                <article class="panel project-card">
+                    <div class="project-info">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <div>
+                            <div class="project-title-row">
+                                <h2>LOJA MK</h2>
+                                <span class="badge-soon">Em breve</span>
+                            </div>
+                            <p class="project-desc">
+                                Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D personalizados para servidores FiveM.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn-action btn-disabled">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Em breve</span>
+                    </a>
+                </article>
+
+                <!-- DISCORD MK -->
+                <article class="panel project-card">
+                    <div class="project-info">
+                        <div class="project-icon">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                        <div>
+                            <div class="project-title-row">
+                                <h2>Discord MK</h2>
+                                <span class="badge-live">Comunidade</span>
+                            </div>
+                            <p class="project-desc">
+                                Entra no servidor oficial da MK Shop para novidades, suporte técnico, encomendas e lançamentos.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn-action">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>Entrar no Discord</span>
+                    </a>
+                </article>
+
+                <!-- NEXA RP -->
+                <article class="panel project-card">
+                    <div class="project-info">
+                        <div class="project-icon">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <div class="project-title-row">
+                                <h2>NEXA RP</h2>
+                                <span class="badge-live">Servidor RP</span>
+                            </div>
+                            <p class="project-desc">
+                                Servidor de Roleplay desenvolvido de raiz com sistemas próprios, mapas exclusivos e foco na experiência.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener noreferrer" class="btn-action">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Entrar no NEXA RP</span>
+                    </a>
+                </article>
+            </section>
+        </main>
 
         <footer>
             © 2026 HACKER • Todos os direitos reservados
         </footer>
-    </main>
+    </div>
 </body>
 </html>
