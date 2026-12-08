@@ -27,6 +27,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
 h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.95;text-shadow:5px 5px 0 var(--red)}
 .hero h2{font-size:1.5rem;margin:24px 0 8px}
 .hero p{color:var(--mute);max-width:46ch}
+.hero strong{color:#fff;font-weight:800}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;list-style:none}
 .skills li{border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:6px;font-size:.85rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:8px;font-weight:800;border:1px solid var(--line);background:var(--panel);transition:.2s}
@@ -72,7 +73,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
      <circle id="caneta" r="9"/>
     </svg></h1>
     <h2 data-en="FiveM &amp; Map Development">Desenvolvimento FiveM &amp; Mapas</h2>
-    <p data-en="I create optimised scripts and custom maps for FiveM servers. Founder and developer of LOJA MK and NEXA RP.">Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na LOJA MK e no NEXA RP.</p>
+    <p data-en="I create optimised scripts and custom maps for FiveM servers. Founder and developer of &lt;strong&gt;LOJA MK&lt;/strong&gt; and &lt;strong&gt;NEXA RP&lt;/strong&gt;.">Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na <strong>LOJA MK</strong> e no <strong>NEXA RP</strong>.</p>
     <ul class="skills"><li>Lua</li><li>JavaScript</li><li>FiveM Scripts</li><li>Mapping 3D</li></ul>
     <div class="actions">
      <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i><span data-en="Place an order">Fazer uma encomenda</span></a>
@@ -179,11 +180,11 @@ escreverNome();
 
 // tradutor PT / EN
 const textos = document.querySelectorAll('[data-en]');
-textos.forEach(el => el.dataset.pt = el.textContent);
+textos.forEach(el => el.dataset.pt = el.innerHTML);
 let lingua = 'pt';
 document.getElementById('lang').addEventListener('click', e => {
   lingua = lingua === 'pt' ? 'en' : 'pt';
-  textos.forEach(el => el.textContent = el.dataset[lingua]);
+  textos.forEach(el => el.innerHTML = el.dataset[lingua]);
   document.documentElement.lang = lingua === 'pt' ? 'pt-PT' : 'en';
   e.currentTarget.querySelector('span').textContent = lingua === 'pt' ? 'English' : 'Português';
   mostrarConsola(consola[lingua]);
