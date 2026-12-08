@@ -1,452 +1,125 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HACKER | Dev FiveM &amp; Mapas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            background-color: #07090e;
-            background-image:
-                radial-gradient(circle at 18% 20%, rgba(124, 58, 237, 0.16), transparent 42%),
-                radial-gradient(circle at 82% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
-            color: #e6edf3;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 24px;
-        }
-
-        .wrapper {
-            width: 100%;
-            max-width: 1060px;
-        }
-
-        /* Grelha principal para PC */
-        .bento-grid {
-            display: grid;
-            grid-template-columns: 370px 1fr;
-            gap: 24px;
-            align-items: stretch;
-        }
-
-        .panel {
-            background: linear-gradient(180deg, rgba(19, 24, 35, 0.94) 0%, rgba(12, 16, 24, 0.97) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            box-shadow:
-                0 25px 60px rgba(0, 0, 0, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-
-        /* COLUNA ESQUERDA - PERFIL */
-        .profile-panel {
-            padding: 36px 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: left;
-        }
-
-        .profile-top {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-
-        .avatar-box {
-            width: 88px;
-            height: 88px;
-            flex-shrink: 0;
-            padding: 3px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, #7c3aed, #3b82f6);
-            box-shadow: 0 0 28px rgba(109, 93, 252, 0.35);
-        }
-
-        .avatar {
-            width: 100%;
-            height: 100%;
-            border-radius: 19px;
-            object-fit: cover;
-            display: block;
-            border: 3px solid #121722;
-        }
-
-        .identity h1 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            color: #ffffff;
-            line-height: 1.15;
-            margin-bottom: 6px;
-        }
-
-        .location {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #9aa6b8;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-
-        .role-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #a594ff;
-            margin-bottom: 12px;
-        }
-
-        .bio {
-            font-size: 0.93rem;
-            line-height: 1.65;
-            color: #9aa6b8;
-            margin-bottom: 24px;
-        }
-
-        .bio strong {
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .section-label {
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #64748b;
-            margin-bottom: 12px;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .skill {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #dbe4f0;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 7px 13px;
-            border-radius: 10px;
-            transition: all 0.2s ease;
-        }
-
-        .skill:hover {
-            border-color: rgba(124, 58, 237, 0.6);
-            background: rgba(124, 58, 237, 0.14);
-            color: #ffffff;
-        }
-
-        .btn-github {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 14px 18px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-size: 0.94rem;
-            font-weight: 700;
-            color: #e6edf3;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.2s ease;
-        }
-
-        .btn-github:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.22);
-            transform: translateY(-2px);
-        }
-
-        /* COLUNA DIREITA - PROJETOS & LINKS */
-        .projects-column {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .project-card {
-            padding: 26px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(124, 58, 237, 0.45);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-        }
-
-        .project-info {
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-        }
-
-        .project-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 15px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            color: #ffffff;
-            background: linear-gradient(135deg, rgba(109, 64, 201, 0.35), rgba(59, 130, 246, 0.35));
-            border: 1px solid rgba(139, 92, 246, 0.35);
-        }
-
-        .project-title-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
-            flex-wrap: wrap;
-        }
-
-        .project-title-row h2 {
-            font-size: 1.18rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .badge-soon {
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            color: #fbbf24;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
-        .badge-live {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
-        .project-desc {
-            font-size: 0.9rem;
-            line-height: 1.55;
-            color: #94a3b8;
-            max-width: 360px;
-        }
-
-        .btn-action {
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            min-width: 185px;
-            padding: 13px 20px;
-            border-radius: 13px;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: linear-gradient(90deg, #6d40c9 0%, #3b82f6 100%);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.24);
-            transition: all 0.2s ease;
-        }
-
-        .btn-action:hover {
-            filter: brightness(1.1);
-            box-shadow: 0 12px 26px rgba(59, 130, 246, 0.38);
-            transform: scale(1.02);
-        }
-
-        .btn-disabled {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #cbd5e1;
-            box-shadow: none;
-            cursor: default;
-        }
-
-        .btn-disabled:hover {
-            filter: none;
-            box-shadow: none;
-            transform: none;
-        }
-
-        footer {
-            margin-top: 26px;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #64748b;
-        }
-
-        /* Adaptação automática para ecrãs menores / telemóvel */
-        @media (max-width: 880px) {
-            .bento-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .btn-action {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACKER | Dev FiveM &amp; Mapas</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--bg:#0c0709;--panel:#171013;--line:#35222a;--red:#ff2e43;--text:#f6eef0;--mute:#b3a0a6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+/* fundo: grelha de mapa + luz vermelha que segue o rato */
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(500px at var(--x,75%) var(--y,20%),#ff2e4326,transparent),
+ linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px}
+.wrap{max-width:1100px;margin:auto;padding:28px 24px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,.logo{font-family:'Chakra Petch',sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;font-size:1.1rem}
+.logo img{width:44px;height:44px;border-radius:10px;border:2px solid var(--red)}
+.flag{display:inline-block;width:21px;height:14px;margin-right:8px;vertical-align:-1px;background:linear-gradient(90deg,#046a38 40%,#da291c 40%)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:80px 0}
+h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.95;text-shadow:5px 5px 0 var(--red)}
+.hero h2{font-size:1.5rem;margin:24px 0 8px}
+.hero p{color:var(--mute);max-width:46ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0;list-style:none}
+.skills li{border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:6px;font-size:.85rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:8px;font-weight:800;border:1px solid var(--line);background:var(--panel);transition:.2s}
+a.btn:hover{border-color:var(--red);transform:translateY(-2px)}
+.btn.main{background:#d91e32;border-color:#d91e32}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.console{background:#080506;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 80px #ff2e4322;font:14px/2 ui-monospace,Consolas,monospace}
+.console header{padding:8px 18px;border-bottom:1px solid var(--line);color:var(--mute)}
+.console pre{padding:18px;min-height:250px;white-space:pre-wrap;font:inherit}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{display:flex;flex-direction:column;gap:14px;padding:26px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px}
+.card>i{font-size:1.8rem;color:var(--red)}
+.card h2{font-size:1.5rem}
+.card p{color:var(--mute);flex:1}
+.card.soon{border-style:dashed}
+.soon .btn{color:var(--mute)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+@media(max-width:860px){.hero,.projects{grid-template-columns:1fr}.hero{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="wrapper">
-        <main class="bento-grid">
-            <!-- COLUNA ESQUERDA: PERFIL -->
-            <section class="panel profile-panel">
-                <div>
-                    <div class="profile-top">
-                        <div class="avatar-box">
-                            <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
-                        </div>
-                        <div class="identity">
-                            <h1>☠️ HACKER</h1>
-                            <span class="location">🇵🇹 Portugal</span>
-                        </div>
-                    </div>
+<div class="wrap">
+ <nav>
+  <div class="logo"><img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER">☠️ HACKER</div>
+  <span><span class="flag" aria-hidden="true"></span>Portugal</span>
+ </nav>
 
-                    <div class="role-title">Desenvolvimento FiveM &amp; Mapas</div>
-
-                    <p class="bio">
-                        Criador de scripts otimizados e mapas personalizados para servidores FiveM.
-                        Fundador e desenvolvedor na <strong>LOJA MK</strong> e <strong>NEXA RP</strong>.
-                    </p>
-
-                    <div class="section-label">Especialidades</div>
-                    <div class="skills">
-                        <span class="skill">Lua</span>
-                        <span class="skill">JavaScript</span>
-                        <span class="skill">FiveM Scripts</span>
-                        <span class="skill">Mapping 3D</span>
-                    </div>
-                </div>
-
-                <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn-github">
-                    <i class="fa-brands fa-github"></i>
-                    <span>Ver Perfil no GitHub</span>
-                </a>
-            </section>
-
-            <!-- COLUNA DIREITA: PROJETOS -->
-            <section class="projects-column">
-                <!-- LOJA MK -->
-                <article class="panel project-card">
-                    <div class="project-info">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                        </div>
-                        <div>
-                            <div class="project-title-row">
-                                <h2>LOJA MK</h2>
-                                <span class="badge-soon">Em breve</span>
-                            </div>
-                            <p class="project-desc">
-                                Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D personalizados para servidores FiveM.
-                            </p>
-                        </div>
-                    </div>
-                    <a href="#" onclick="return false;" class="btn-action btn-disabled">
-                        <i class="fa-solid fa-clock"></i>
-                        <span>Em breve</span>
-                    </a>
-                </article>
-
-                <!-- DISCORD MK -->
-                <article class="panel project-card">
-                    <div class="project-info">
-                        <div class="project-icon">
-                            <i class="fa-brands fa-discord"></i>
-                        </div>
-                        <div>
-                            <div class="project-title-row">
-                                <h2>Discord MK</h2>
-                                <span class="badge-live">Comunidade</span>
-                            </div>
-                            <p class="project-desc">
-                                Entra no servidor oficial da MK Shop para novidades, suporte técnico, encomendas e lançamentos.
-                            </p>
-                        </div>
-                    </div>
-                    <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <i class="fa-brands fa-discord"></i>
-                        <span>Entrar no Discord</span>
-                    </a>
-                </article>
-
-                <!-- NEXA RP -->
-                <article class="panel project-card">
-                    <div class="project-info">
-                        <div class="project-icon">
-                            <i class="fa-solid fa-gamepad"></i>
-                        </div>
-                        <div>
-                            <div class="project-title-row">
-                                <h2>NEXA RP</h2>
-                                <span class="badge-live">Servidor RP</span>
-                            </div>
-                            <p class="project-desc">
-                                Servidor de Roleplay desenvolvido de raiz com sistemas próprios, mapas exclusivos e foco na experiência.
-                            </p>
-                        </div>
-                    </div>
-                    <a href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span>Entrar no NEXA RP</span>
-                    </a>
-                </article>
-            </section>
-        </main>
-
-        <footer>
-            © 2026 HACKER • Todos os direitos reservados
-        </footer>
+ <main>
+  <section class="hero">
+   <div>
+    <h1>HACKER</h1>
+    <h2>Desenvolvimento FiveM &amp; Mapas</h2>
+    <p>Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na LOJA MK e no NEXA RP.</p>
+    <ul class="skills"><li>Lua</li><li>JavaScript</li><li>FiveM Scripts</li><li>Mapping 3D</li></ul>
+    <div class="actions">
+     <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i>Fazer uma encomenda</a>
+     <a class="btn" href="https://github.com/pf6939917-boop" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
     </div>
+   </div>
+   <div class="console" aria-hidden="true">
+    <header>Consola F8</header>
+    <pre id="log"></pre>
+   </div>
+  </section>
+
+  <section class="projects">
+   <article class="card">
+    <i class="fa-brands fa-discord"></i>
+    <h2>Discord MK</h2>
+    <p>Novidades, suporte técnico, encomendas e lançamentos da MK Shop.</p>
+    <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener">Entrar no Discord</a>
+   </article>
+   <article class="card">
+    <i class="fa-solid fa-gamepad"></i>
+    <h2>NEXA RP</h2>
+    <p>Servidor de Roleplay desenvolvido de raiz, com sistemas próprios e mapas exclusivos.</p>
+    <a class="btn main" href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener">Entrar no NEXA RP</a>
+   </article>
+   <article class="card soon">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <h2>LOJA MK</h2>
+    <p>Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D.</p>
+    <span class="btn">Em breve</span>
+   </article>
+  </section>
+ </main>
+
+ <footer>© 2026 HACKER. Todos os direitos reservados.</footer>
+</div>
+<script>
+addEventListener('pointermove', e => {
+  document.body.style.setProperty('--x', e.clientX + 'px');
+  document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+const texto = `> ensure hacker
+[ok] scripts Lua carregados
+[ok] mapas 3D carregados
+> ensure nexa_rp
+[ok] servidor RP iniciado
+> ensure loja_mk
+[...] em breve`;
+const log = document.getElementById('log');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  log.textContent = texto;
+} else {
+  let i = 0;
+  (function escrever() {
+    log.textContent = texto.slice(0, ++i) + '█';
+    if (i < texto.length) setTimeout(escrever, 35);
+  })();
+}
+</script>
 </body>
 </html>
