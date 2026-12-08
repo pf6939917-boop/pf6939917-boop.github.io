@@ -4,117 +4,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HACKER | Dev FiveM & Mapas</title>
+    <!-- Fontes Profissionais & Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
-            background-color: #0d1117;
-            color: #c9d1d9;
+            background-color: #090b10;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(110, 64, 201, 0.16), transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.16), transparent 40%);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
         }
+
         .container {
-            max-width: 700px;
+            max-width: 540px;
             width: 100%;
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 16px;
-            padding: 40px 30px;
+            background: rgba(18, 22, 31, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 44px 34px 34px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            position: relative;
+            overflow: hidden;
         }
-        .avatar {
-            width: 120px;
-            height: 120px;
+
+        /* Linha superior decorativa com gradiente */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6, #06b6d4);
+        }
+
+        /* Status Online / Disponível */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #34d399;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #10b981;
             border-radius: 50%;
-            border: 3px solid #a371f7;
-            margin-bottom: 15px;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        /* Avatar com brilho neon */
+        .avatar-wrapper {
+            position: relative;
+            width: 116px;
+            height: 116px;
+            margin: 0 auto 18px;
+        }
+
+        .avatar-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            z-index: 0;
+            opacity: 0.75;
+            filter: blur(8px);
+        }
+
+        .avatar {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.18);
             object-fit: cover;
         }
+
         h1 {
             color: #ffffff;
-            font-size: 2rem;
+            font-size: 1.9rem;
+            font-weight: 800;
             letter-spacing: 2px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
+
         .subtitle {
-            color: #a371f7;
-            font-weight: bold;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+            letter-spacing: 0.3px;
         }
+
         .bio {
-            color: #8b949e;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            font-size: 1rem;
+            color: #94a3b8;
+            line-height: 1.65;
+            margin-bottom: 26px;
+            font-size: 0.95rem;
         }
+
+        .bio strong {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        /* Tags Técnicas */
         .skills {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin-bottom: 30px;
         }
+
         .tag {
-            background: #21262d;
-            border: 1px solid #30363d;
-            color: #58a6ff;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: #7dd3fc;
+            padding: 6px 13px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
         }
+
+        .tag:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Botões & Links */
         .links {
             display: flex;
             flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            background: linear-gradient(135deg, #6d28d9 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 15px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.75);
+            filter: brightness(1.08);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
-        .btn {
-            display: block;
-            text-decoration: none;
-            background: linear-gradient(90deg, #6e40c9, #3b82f6);
-            color: white;
-            padding: 14px 20px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: transform 0.2s, opacity 0.2s;
+
+        .btn-left i {
+            font-size: 1.15rem;
+            width: 22px;
+            text-align: center;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
+
+        /* Etiqueta "EM BREVE" */
+        .badge-soon {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f8fafc;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 9px;
+            border-radius: 6px;
         }
+
+        /* Botão Secundário (GitHub) */
         .btn-secondary {
-            background: #21262d;
-            border: 1px solid #30363d;
-            color: #c9d1d9;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            box-shadow: none;
         }
+
+        .btn-secondary:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        .arrow-icon {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            transition: transform 0.25s ease;
+        }
+
+        .btn:hover .arrow-icon {
+            transform: translateX(3px);
+            opacity: 1;
+        }
+
         footer {
-            margin-top: 30px;
-            font-size: 0.8rem;
-            color: #484f58;
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.78rem;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <img src="https://github.com/pf6939917-boop.png" alt="Avatar" class="avatar">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Projetos em Desenvolvimento
+        </div>
+
+        <div class="avatar-wrapper">
+            <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
+        </div>
 
         <h1>☠️ HACKER</h1>
-        <div class="subtitle">Desenvolvimento FiveM & Mapas | Portugal 🇵🇹</div>
+        <div class="subtitle">Desenvolvimento FiveM & Mapas • Portugal 🇵🇹</div>
 
         <p class="bio">
-            Criador de scripts e mapas personalizados para servidores FiveM.
-            Fundador e desenvolvedor na <strong>LOJA MK</strong> e <strong>NEXA RP</strong>.
+            Criador de scripts otimizados e mapas 3D personalizados para servidores FiveM.
+            Fundador & Developer na <strong>LOJA MK</strong> e <strong>NEXA RP</strong>.
         </p>
 
         <div class="skills">
@@ -125,9 +294,29 @@
         </div>
 
         <div class="links">
-            <a href="#" class="btn">🛒 Visitar LOJA MK</a>
-            <a href="#" class="btn">🎮 Entrar no NEXA RP</a>
-            <a href="https://github.com/pf6939917-boop" class="btn btn-secondary">💻 Meu GitHub</a>
+            <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn">
+                <span class="btn-left">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Discord LOJA MK</span>
+                </span>
+                <span class="badge-soon">Em breve</span>
+            </a>
+
+            <a href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener noreferrer" class="btn">
+                <span class="btn-left">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Discord NEXA RP</span>
+                </span>
+                <span class="badge-soon">Em breve</span>
+            </a>
+
+            <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span class="btn-left">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Meu GitHub</span>
+                </span>
+                <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+            </a>
         </div>
 
         <footer>
