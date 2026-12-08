@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HACKER | Dev FiveM & Mapas</title>
+    <title>HACKER | Dev FiveM &amp; Mapas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
@@ -16,161 +16,187 @@
         }
 
         body {
-            background-color: #0b0e14;
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(109, 93, 252, 0.16), transparent 52%),
+                radial-gradient(circle at 85% 90%, rgba(59, 130, 246, 0.12), transparent 48%),
+                #080a0f;
+            color: #e6edf3;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 24px;
         }
 
         .card {
-            max-width: 520px;
             width: 100%;
-            background: #121722;
-            border: 1px solid #232b3b;
-            border-radius: 20px;
-            padding: 40px 32px 32px;
+            max-width: 500px;
+            background: linear-gradient(180deg, rgba(20, 25, 36, 0.96) 0%, rgba(13, 17, 25, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 38px 30px 28px;
             text-align: center;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .avatar-box {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 18px;
+            padding: 3px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            box-shadow: 0 0 28px rgba(109, 93, 252, 0.35);
         }
 
         .avatar {
-            width: 112px;
-            height: 112px;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            border: 3px solid #6d5dfc;
             object-fit: cover;
-            margin-bottom: 18px;
+            display: block;
+            border: 3px solid #121722;
         }
 
         h1 {
-            color: #ffffff;
-            font-size: 1.85rem;
+            font-size: 1.8rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
+            color: #ffffff;
             margin-bottom: 6px;
         }
 
-        .role {
-            color: #8b7cff;
-            font-size: 0.96rem;
+        .subtitle {
+            font-size: 0.92rem;
             font-weight: 700;
+            color: #9b8cff;
             margin-bottom: 16px;
         }
 
         .bio {
-            color: #94a3b8;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 24px;
+            font-size: 0.93rem;
+            line-height: 1.62;
+            color: #9aa6b8;
+            max-width: 410px;
+            margin: 0 auto 22px;
         }
 
         .bio strong {
-            color: #f8fafc;
-            font-weight: 600;
+            color: #f0f6fc;
+            font-weight: 700;
         }
 
         .skills {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 8px;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .skill {
-            background: #182030;
-            border: 1px solid #263147;
-            color: #93c5fd;
-            padding: 6px 13px;
-            border-radius: 999px;
-            font-size: 0.82rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 0.78rem;
             font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
         }
 
-        .actions {
+        .skill:hover {
+            border-color: rgba(124, 58, 237, 0.55);
+            color: #ffffff;
+            background: rgba(124, 58, 237, 0.12);
+        }
+
+        .links {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 11px;
         }
 
         .btn {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
             width: 100%;
-            padding: 15px 20px;
-            border-radius: 12px;
+            min-height: 52px;
+            padding: 13px 18px;
+            border-radius: 13px;
             text-decoration: none;
+            font-size: 0.96rem;
             font-weight: 700;
-            font-size: 1rem;
             color: #ffffff;
-            background: linear-gradient(90deg, #6e40c9 0%, #3b82f6 100%);
-            transition: transform 0.18s ease, filter 0.18s ease;
+            background: linear-gradient(90deg, #6d40c9 0%, #3b82f6 100%);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            filter: brightness(1.08);
+            filter: brightness(1.07);
+            box-shadow: 0 12px 26px rgba(59, 130, 246, 0.32);
         }
 
-        .btn-soon {
-            justify-content: space-between;
-            padding-left: 22px;
-            padding-right: 18px;
-        }
-
-        .btn-main {
+        .btn-content {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            margin: 0 auto;
         }
 
-        .soon-tag {
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+        .badge-soon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 14, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             color: #ffffff;
-            font-size: 0.7rem;
+            font-size: 0.66rem;
             font-weight: 800;
-            text-transform: uppercase;
             letter-spacing: 0.7px;
-            padding: 4px 9px;
+            text-transform: uppercase;
+            padding: 4px 8px;
             border-radius: 6px;
-            white-space: nowrap;
         }
 
-        .btn-github {
-            background: #182030;
-            border: 1px solid #263147;
-            color: #e2e8f0;
+        .btn-dark {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #dce4ee;
             font-weight: 600;
+            box-shadow: none;
         }
 
-        .btn-github:hover {
-            background: #1f293d;
-            border-color: #384663;
+        .btn-dark:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         footer {
-            margin-top: 28px;
+            margin-top: 26px;
             padding-top: 16px;
-            border-top: 1px solid #1e2636;
-            font-size: 0.78rem;
-            color: #64748b;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.76rem;
+            color: #6e7a8a;
         }
     </style>
 </head>
 <body>
     <main class="card">
-        <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
+        <div class="avatar-box">
+            <img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER" class="avatar">
+        </div>
 
         <h1>☠️ HACKER</h1>
-        <div class="role">Desenvolvimento FiveM &amp; Mapas | Portugal 🇵🇹</div>
+        <div class="subtitle">Desenvolvimento FiveM &amp; Mapas | Portugal 🇵🇹</div>
 
         <p class="bio">
             Criador de scripts e mapas personalizados para servidores FiveM.
@@ -184,24 +210,34 @@
             <span class="skill">Mapping 3D</span>
         </div>
 
-        <div class="actions">
-            <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn btn-soon">
-                <span class="soon-tag" style="visibility: hidden;">Em breve</span>
-                <span class="btn-main">
+        <div class="links">
+            <a href="#" class="btn">
+                <span class="btn-content">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span>Visitar LOJA MK</span>
                 </span>
-                <span class="soon-tag">Em breve</span>
+            </a>
+
+            <a href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener noreferrer" class="btn">
+                <span class="btn-content">
+                    <i class="fa-brands fa-discord"></i>
+                    <span>Discord MK</span>
+                </span>
+                <span class="badge-soon">Em breve</span>
             </a>
 
             <a href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener noreferrer" class="btn">
-                <i class="fa-solid fa-gamepad"></i>
-                <span>Entrar no NEXA RP</span>
+                <span class="btn-content">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Entrar no NEXA RP</span>
+                </span>
             </a>
 
-            <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-                <i class="fa-brands fa-github"></i>
-                <span>Meu GitHub</span>
+            <a href="https://github.com/pf6939917-boop" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                <span class="btn-content">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Meu GitHub</span>
+                </span>
             </a>
         </div>
 
