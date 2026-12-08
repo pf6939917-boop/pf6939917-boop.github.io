@@ -44,6 +44,11 @@ a.btn:hover{border-color:var(--red);transform:translateY(-2px)}
 .card.soon{border-style:dashed}
 .soon .btn{color:var(--mute)}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
+.cursor{display:inline-block;width:.08em;height:.8em;margin-left:.1em;background:var(--red);animation:pisca .8s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.lado{display:flex;align-items:center;gap:18px}
+#lang{font:800 .85rem Manrope,sans-serif;color:var(--text);cursor:pointer;padding:8px 14px}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 @media(max-width:860px){.hero,.projects{grid-template-columns:1fr}.hero{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -52,23 +57,26 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 <div class="wrap">
  <nav>
   <div class="logo"><img src="https://github.com/pf6939917-boop.png" alt="Avatar HACKER">☠️ HACKER</div>
-  <span><span class="flag" aria-hidden="true"></span>Portugal</span>
+  <div class="lado">
+   <span><span class="flag" aria-hidden="true"></span>Portugal</span>
+   <button id="lang" class="btn" type="button"><i class="fa-solid fa-language"></i><span>English</span></button>
+  </div>
  </nav>
 
  <main>
   <section class="hero">
    <div>
-    <h1>HACKER</h1>
-    <h2>Desenvolvimento FiveM &amp; Mapas</h2>
-    <p>Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na LOJA MK e no NEXA RP.</p>
+    <h1 aria-label="HACKER"><span id="nome" aria-hidden="true">HACKER</span><span class="cursor" aria-hidden="true"></span></h1>
+    <h2 data-en="FiveM &amp; Map Development">Desenvolvimento FiveM &amp; Mapas</h2>
+    <p data-en="I create optimised scripts and custom maps for FiveM servers. Founder and developer of LOJA MK and NEXA RP.">Crio scripts otimizados e mapas personalizados para servidores FiveM. Fundador e desenvolvedor na LOJA MK e no NEXA RP.</p>
     <ul class="skills"><li>Lua</li><li>JavaScript</li><li>FiveM Scripts</li><li>Mapping 3D</li></ul>
     <div class="actions">
-     <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i>Fazer uma encomenda</a>
+     <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i><span data-en="Place an order">Fazer uma encomenda</span></a>
      <a class="btn" href="https://github.com/pf6939917-boop" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
     </div>
    </div>
    <div class="console" aria-hidden="true">
-    <header>Consola F8</header>
+    <header data-en="F8 Console">Consola F8</header>
     <pre id="log"></pre>
    </div>
   </section>
@@ -77,25 +85,25 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
    <article class="card">
     <i class="fa-brands fa-discord"></i>
     <h2>Discord MK</h2>
-    <p>Novidades, suporte técnico, encomendas e lançamentos da MK Shop.</p>
-    <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener">Entrar no Discord</a>
+    <p data-en="News, tech support, orders and releases from MK Shop.">Novidades, suporte técnico, encomendas e lançamentos da MK Shop.</p>
+    <a class="btn main" href="https://discord.gg/StwWpg4F8V" target="_blank" rel="noopener" data-en="Join the Discord">Entrar no Discord</a>
    </article>
    <article class="card">
     <i class="fa-solid fa-gamepad"></i>
     <h2>NEXA RP</h2>
-    <p>Servidor de Roleplay desenvolvido de raiz, com sistemas próprios e mapas exclusivos.</p>
-    <a class="btn main" href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener">Entrar no NEXA RP</a>
+    <p data-en="Roleplay server built from scratch, with its own systems and exclusive maps.">Servidor de Roleplay desenvolvido de raiz, com sistemas próprios e mapas exclusivos.</p>
+    <a class="btn main" href="https://discord.gg/U7gyyqcmvu" target="_blank" rel="noopener" data-en="Join NEXA RP">Entrar no NEXA RP</a>
    </article>
    <article class="card soon">
     <i class="fa-solid fa-cart-shopping"></i>
     <h2>LOJA MK</h2>
-    <p>Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D.</p>
-    <span class="btn">Em breve</span>
+    <p data-en="Official store for exclusive scripts, optimised systems and 3D maps.">Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D.</p>
+    <span class="btn" data-en="Coming soon">Em breve</span>
    </article>
   </section>
  </main>
 
- <footer>© 2026 HACKER. Todos os direitos reservados.</footer>
+ <footer data-en="© 2026 HACKER. All rights reserved.">© 2026 HACKER. Todos os direitos reservados.</footer>
 </div>
 <script>
 addEventListener('pointermove', e => {
@@ -103,23 +111,62 @@ addEventListener('pointermove', e => {
   document.body.style.setProperty('--y', e.clientY + 'px');
 });
 
-const texto = `> ensure hacker
+const consola = {
+pt: `> ensure hacker
 [ok] scripts Lua carregados
 [ok] mapas 3D carregados
 > ensure nexa_rp
 [ok] servidor RP iniciado
 > ensure loja_mk
-[...] em breve`;
+[...] em breve`,
+en: `> ensure hacker
+[ok] Lua scripts loaded
+[ok] 3D maps loaded
+> ensure nexa_rp
+[ok] RP server started
+> ensure loja_mk
+[...] coming soon`
+};
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const log = document.getElementById('log');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  log.textContent = texto;
-} else {
+let timer;
+function mostrarConsola(texto) {
+  clearTimeout(timer);
+  if (parado) { log.textContent = texto; return; }
   let i = 0;
   (function escrever() {
     log.textContent = texto.slice(0, ++i) + '█';
-    if (i < texto.length) setTimeout(escrever, 35);
+    if (i < texto.length) timer = setTimeout(escrever, 35);
   })();
 }
+
+// nome em grande: escreve, espera, apaga e repete
+if (!parado) {
+  const nome = document.getElementById('nome');
+  const palavra = 'HACKER';
+  let n = 0, passo = 1;
+  (function animar() {
+    n += passo;
+    nome.textContent = palavra.slice(0, n) || '\u200b';
+    let espera = passo > 0 ? 180 : 90;
+    if (n === palavra.length) { passo = -1; espera = 2200; }
+    else if (n === 0) { passo = 1; espera = 500; }
+    setTimeout(animar, espera);
+  })();
+}
+
+// tradutor PT / EN
+const textos = document.querySelectorAll('[data-en]');
+textos.forEach(el => el.dataset.pt = el.textContent);
+let lingua = 'pt';
+document.getElementById('lang').addEventListener('click', e => {
+  lingua = lingua === 'pt' ? 'en' : 'pt';
+  textos.forEach(el => el.textContent = el.dataset[lingua]);
+  document.documentElement.lang = lingua === 'pt' ? 'pt-PT' : 'en';
+  e.currentTarget.querySelector('span').textContent = lingua === 'pt' ? 'English' : 'Português';
+  mostrarConsola(consola[lingua]);
+});
+mostrarConsola(consola.pt);
 </script>
 </body>
 </html>
