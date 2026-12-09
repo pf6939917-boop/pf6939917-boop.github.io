@@ -66,7 +66,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
  <main>
   <section class="hero">
    <div>
-    <h1 aria-label="kabba536"><svg id="nome" viewBox="-12 -12 722 130" aria-hidden="true"><g class="sombra" transform="translate(6 6)"></g><g class="tinta"></g><circle id="caneta" r="9"/></svg></h1>
+    <h1 aria-label="kabba536"><svg id="nome" viewBox="-12 -12 722 130" aria-hidden="true"><g class="sombra" transform="translate(6 6)"><path d="M0 0V100"/><path d="M52 40L0 75"/><path d="M20 62L55 100"/><path d="M95 45H135L150 58V100"/><path d="M150 70H105L90 80V90L105 100H150"/><path d="M180 0V100"/><path d="M180 45H225L240 60V85L225 100H180"/><path d="M270 0V100"/><path d="M270 45H315L330 60V85L315 100H270"/><path d="M365 45H405L420 58V100"/><path d="M420 70H375L360 80V90L375 100H420"/><path d="M510 0H450V48H495L510 62V85L495 100H450"/><path d="M540 0H600L570 42H585L600 57V85L585 100H540"/><path d="M680 0H650L630 25V85L645 100H675L690 85V62L675 48H630"/></g><g class="tinta"><path d="M0 0V100"/><path d="M52 40L0 75"/><path d="M20 62L55 100"/><path d="M95 45H135L150 58V100"/><path d="M150 70H105L90 80V90L105 100H150"/><path d="M180 0V100"/><path d="M180 45H225L240 60V85L225 100H180"/><path d="M270 0V100"/><path d="M270 45H315L330 60V85L315 100H270"/><path d="M365 45H405L420 58V100"/><path d="M420 70H375L360 80V90L375 100H420"/><path d="M510 0H450V48H495L510 62V85L495 100H450"/><path d="M540 0H600L570 42H585L600 57V85L585 100H540"/><path d="M680 0H650L630 25V85L645 100H675L690 85V62L675 48H630"/></g><circle id="caneta" r="9" style="display:none"/></svg></h1>
     <h2 data-en="FiveM &amp; Map Development">Desenvolvimento FiveM &amp; Mapas</h2>
     <p data-en="A Portuguese rapper who is the developer and creator of the &lt;strong&gt;GTA IV version for Nintendo Switch&lt;/strong&gt;.">Um rapper português que é desenvolvedor e criador da <strong>versão de GTA IV para Nintendo Switch</strong>.</p>
     <ul class="skills"><li>Lua</li><li>JavaScript</li><li>FiveM Scripts</li><li>Mapping 3D</li></ul>
@@ -75,7 +75,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
      <a class="btn" href="https://github.com/kabba536" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
     </div>
    </div>
-   <div class="console" aria-hidden="true"><header data-en="F8 Console">Consola F8</header><pre id="log"></pre></div>
+   <div class="console" aria-hidden="true"><header data-en="F8 Console">Consola F8</header><pre id="log">&gt; ensure kabba536
+[ok] scripts Lua e mapas 3D carregados
+&gt; ensure nexa_rp
+[ok] servidor RP iniciado
+&gt; ensure loja_mk
+[...] em breve</pre></div>
   </section>
 
   <section class="card gta">
@@ -98,4 +103,83 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     <i class="fa-solid fa-cart-shopping"></i><h2>LOJA MK</h2>
     <p data-en="Official store for exclusive scripts, optimised systems and 3D maps.">Loja oficial de scripts exclusivos, sistemas otimizados e mapas 3D.</p>
     <span class="btn" data-en="Coming soon">Em breve</span>
-... (91 linhas)
+   </article>
+  </section>
+ </main>
+ <footer data-en="© 2026 kabba536. All rights reserved.">© 2026 kabba536. Todos os direitos reservados.</footer>
+</div>
+<script>
+addEventListener('pointermove', e => {
+  document.body.style.setProperty('--x', e.clientX + 'px');
+  document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+const base = (fim1, fim2, fim3) => `> ensure kabba536
+[ok] ${fim1}
+> ensure nexa_rp
+[ok] ${fim2}
+> ensure loja_mk
+[...] ${fim3}`;
+const consola = {
+  pt: base('scripts Lua e mapas 3D carregados', 'servidor RP iniciado', 'em breve'),
+  en: base('Lua scripts and 3D maps loaded', 'RP server started', 'coming soon')
+};
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const log = document.getElementById('log');
+let timer;
+function mostrarConsola(texto) {
+  clearTimeout(timer);
+  if (parado) { log.textContent = texto; return; }
+  let i = 0;
+  (function escrever() {
+    log.textContent = texto.slice(0, ++i) + '█';
+    if (i < texto.length) timer = setTimeout(escrever, 35);
+  })();
+}
+
+const tinta = [...document.querySelectorAll('.tinta path')];
+const sombra = [...document.querySelectorAll('.sombra path')];
+const caneta = document.getElementById('caneta');
+const medidas = tinta.map(t => t.getTotalLength());
+function pintar(k, f) {
+  [tinta[k], sombra[k]].forEach(t => {
+    t.style.strokeDasharray = medidas[k] + ' ' + medidas[k];
+    t.style.strokeDashoffset = medidas[k] * (1 - f);
+    t.style.visibility = f ? 'visible' : 'hidden';
+  });
+}
+function escreverNome() {
+  tinta.forEach((_, k) => pintar(k, 0));
+  caneta.style.display = '';
+  let k = 0, inicio;
+  requestAnimationFrame(function frame(agora) {
+    inicio ??= agora;
+    const f = Math.min((agora - inicio) / (medidas[k] * 2.2 + 60), 1);
+    pintar(k, f);
+    const ponto = tinta[k].getPointAtLength(medidas[k] * f);
+    caneta.setAttribute('cx', ponto.x);
+    caneta.setAttribute('cy', ponto.y);
+    if (f === 1) { k++; inicio = undefined; }
+    if (k < tinta.length) requestAnimationFrame(frame);
+    else {
+      caneta.style.display = 'none';
+      if (!parado) setTimeout(escreverNome, 3000);
+    }
+  });
+}
+escreverNome();
+
+const textos = document.querySelectorAll('[data-en]');
+textos.forEach(el => el.dataset.pt = el.innerHTML);
+let lingua = 'pt';
+document.getElementById('lang').addEventListener('click', e => {
+  lingua = lingua === 'pt' ? 'en' : 'pt';
+  textos.forEach(el => el.innerHTML = el.dataset[lingua]);
+  document.documentElement.lang = lingua === 'pt' ? 'pt-PT' : 'en';
+  e.currentTarget.querySelector('span').textContent = lingua === 'pt' ? 'English' : 'Português';
+  mostrarConsola(consola[lingua]);
+});
+mostrarConsola(consola.pt);
+</script>
+</body>
+</html>
