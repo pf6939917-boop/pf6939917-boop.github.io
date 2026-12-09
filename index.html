@@ -32,9 +32,6 @@ nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center
 a.btn:hover{border-color:var(--red);transform:translateY(-2px)}
 .btn.main{background:#d91e32;border-color:#d91e32}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.console{background:#080506;border:1px solid var(--line);border-radius:12px;box-shadow:0 30px 80px #ff2e4322;font:14px/2 ui-monospace,Consolas,monospace}
-.console header{padding:8px 18px;border-bottom:1px solid var(--line);color:var(--mute)}
-.console pre{padding:18px;min-height:250px;white-space:pre-wrap;font:inherit}
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{display:flex;flex-direction:column;gap:14px;padding:26px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px}
 .card>i{font-size:1.8rem;color:var(--red)}
@@ -42,7 +39,6 @@ a.btn:hover{border-color:var(--red);transform:translateY(-2px)}
 .card p{color:var(--mute);flex:1}
 .card.soon{border-style:dashed}
 .soon .btn{color:var(--mute)}
-.gta{margin-bottom:18px}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 #nome{display:block;width:100%;max-width:620px;fill:none;stroke-width:15;stroke-linejoin:round;stroke-linecap:round}
 .tinta{stroke:var(--text)}
@@ -75,16 +71,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
      <a class="btn" href="https://github.com/kabba536" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a>
     </div>
    </div>
-   <div class="console" aria-hidden="true"><header data-en="F8 Console">Consola F8</header><pre id="log">&gt; ensure kabba536
-[ok] scripts Lua e mapas 3D carregados
-&gt; ensure nexa_rp
-[ok] servidor RP iniciado
-&gt; ensure loja_mk
-[...] em breve</pre></div>
-  </section>
-
-  <section class="card gta">
-   <h2 data-en="GTA IV for Nintendo Switch">GTA IV para Nintendo Switch</h2>
    <video src="https://github.com/user-attachments/assets/1d96c072-dab0-4d0d-b4e4-3d3f17e054a4" controls playsinline preload="metadata" style="width:100%;border-radius:8px"></video>
   </section>
 
@@ -114,28 +100,7 @@ addEventListener('pointermove', e => {
   document.body.style.setProperty('--y', e.clientY + 'px');
 });
 
-const base = (fim1, fim2, fim3) => `> ensure kabba536
-[ok] ${fim1}
-> ensure nexa_rp
-[ok] ${fim2}
-> ensure loja_mk
-[...] ${fim3}`;
-const consola = {
-  pt: base('scripts Lua e mapas 3D carregados', 'servidor RP iniciado', 'em breve'),
-  en: base('Lua scripts and 3D maps loaded', 'RP server started', 'coming soon')
-};
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const log = document.getElementById('log');
-let timer;
-function mostrarConsola(texto) {
-  clearTimeout(timer);
-  if (parado) { log.textContent = texto; return; }
-  let i = 0;
-  (function escrever() {
-    log.textContent = texto.slice(0, ++i) + '█';
-    if (i < texto.length) timer = setTimeout(escrever, 35);
-  })();
-}
 
 const tinta = [...document.querySelectorAll('.tinta path')];
 const sombra = [...document.querySelectorAll('.sombra path')];
@@ -177,9 +142,7 @@ document.getElementById('lang').addEventListener('click', e => {
   textos.forEach(el => el.innerHTML = el.dataset[lingua]);
   document.documentElement.lang = lingua === 'pt' ? 'pt-PT' : 'en';
   e.currentTarget.querySelector('span').textContent = lingua === 'pt' ? 'English' : 'Português';
-  mostrarConsola(consola[lingua]);
 });
-mostrarConsola(consola.pt);
 </script>
 </body>
 </html>
